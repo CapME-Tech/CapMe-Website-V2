@@ -16,9 +16,8 @@ import { Elements } from '@stripe/react-stripe-js';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
-const stripePromise = loadStripe(
-  import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY
-);
+const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
+const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
 
 root.render(
   <StrictMode>

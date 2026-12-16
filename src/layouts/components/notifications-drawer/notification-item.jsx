@@ -1,3 +1,4 @@
+import { sanitizeHtml } from 'src/utils/sanitize-html';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -216,7 +217,7 @@ export function NotificationItem({ notification }) {
 function reader(data) {
   return (
     <Box
-      dangerouslySetInnerHTML={{ __html: data }}
+      dangerouslySetInnerHTML={{ __html: sanitizeHtml(data) }}
       sx={{
         mb: 0.5,
         '& p': { typography: 'body2', m: 0 },
