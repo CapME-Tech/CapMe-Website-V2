@@ -1,3 +1,4 @@
+import { sanitizeHtml } from 'src/utils/sanitize-html';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
@@ -110,7 +111,7 @@ export default function PrivacyPolicyView() {
                     '& li': { mb: 0.5 },
                     '& a': { color: '#4C4EFF' },
                   }}
-                  dangerouslySetInnerHTML={{ __html: content }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }}
                 />
               ) : (
                 <Typography fontSize={14} color="text.secondary" lineHeight={1.85} whiteSpace="pre-wrap">

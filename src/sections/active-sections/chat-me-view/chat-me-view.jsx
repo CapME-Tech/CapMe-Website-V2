@@ -1,3 +1,4 @@
+import { sanitizeHtml } from 'src/utils/sanitize-html';
 import React from 'react';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
@@ -130,24 +131,6 @@ function ChatMessageSkeleton() {
   );
 }
 
-function sanitizeAssistantHtml(value) {
-  const html = String(value ?? '');
-  if (typeof window === 'undefined' || !window.DOMParser) return html;
-
-  const doc = new window.DOMParser().parseFromString(html, 'text/html');
-  doc.querySelectorAll('script, style, iframe, object, embed').forEach((node) => node.remove());
-  doc.body.querySelectorAll('*').forEach((node) => {
-    [...node.attributes].forEach((attr) => {
-      const name = attr.name.toLowerCase();
-      const val = attr.value.trim().toLowerCase();
-      if (name.startsWith('on') || (['href', 'src'].includes(name) && val.startsWith('javascript:'))) {
-        node.removeAttribute(attr.name);
-      }
-    });
-  });
-
-  return doc.body.innerHTML;
-}
 
 const assistantHtmlSx = {
   color: 'inherit',
@@ -659,7 +642,7 @@ export default function ChatMeView() {
                           >
                             {msg.role === 'assistant' ? (
                               <Box
-                                dangerouslySetInnerHTML={{ __html: sanitizeAssistantHtml(displayText) }}
+                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(displayText) }}
                                 sx={assistantHtmlSx}
                               />
                             ) : (

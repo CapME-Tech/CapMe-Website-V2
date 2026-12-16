@@ -1,3 +1,4 @@
+import { sanitizeHtml } from 'src/utils/sanitize-html';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
@@ -50,7 +51,7 @@ export default function AnnouncementModal({ open, onClose }) {
               </Typography>
             ) : null}
             <Box
-              dangerouslySetInnerHTML={{ __html: content }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }}
               sx={{
                 fontSize: 14,
                 lineHeight: 1.75,

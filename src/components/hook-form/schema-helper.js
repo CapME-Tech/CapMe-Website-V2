@@ -40,7 +40,7 @@ export const schemaHelper = {
 
         if (!stringToDate.safeParse(date).success) {
           ctx.addIssue({
-            code: zod.ZodIssueCode.invalid_date,
+            code: zod.ZodIssueCode.custom,
             message: props?.message?.invalid_type_error ?? 'Invalid Date!!',
           });
         }
