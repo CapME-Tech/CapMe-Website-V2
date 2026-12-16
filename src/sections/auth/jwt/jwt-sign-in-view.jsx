@@ -26,7 +26,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { Field, Form } from 'src/components/hook-form';
 import { Iconify } from 'src/components/iconify';
-import { useGoogleLogin } from '@react-oauth/google';
+import { GoogleAuthAction } from 'src/components/google-auth-action';
 import { signInWithPassword, signInWithGoogle } from 'src/auth/context/jwt';
 import { useAuthContext } from 'src/auth/hooks';
 import { setUser } from 'src/store/slices/userSlice';
@@ -70,10 +70,6 @@ export function JwtSignInView() {
     }
   };
 
-  const googleLogin = useGoogleLogin({
-    onSuccess: handleGoogleSuccess,
-    onError: () => toast.error('Google login failed'),
-  });
 
   const methods = useForm({
     resolver: zodResolver(SignInSchema),
@@ -268,10 +264,10 @@ export function JwtSignInView() {
 
         {/* Social buttons */}
         <Stack direction="row" spacing={1.5}>
-          <Button
+          <GoogleAuthAction onSuccess={handleGoogleSuccess} onError={() => toast.error('Google login failed')}>
+<Button
             fullWidth
             variant="outlined"
-            onClick={() => googleLogin()}
             disabled={googleLoading}
             startIcon={googleLoading ? <CircularProgress size={16} /> : <Iconify icon="logos:google-icon" width={18} />}
             sx={{
@@ -286,6 +282,7 @@ export function JwtSignInView() {
           >
             {t('auth.sign_in.google')}
           </Button>
+        </GoogleAuthAction>
         </Stack>
 
         {/* Footer */}
