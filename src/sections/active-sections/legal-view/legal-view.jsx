@@ -3,8 +3,7 @@ import { Alert, Box, Stack, Typography } from '@mui/material';
 import Paper from '@mui/material/Paper';
 import { styled, useTheme } from '@mui/material/styles';
 import { useEffect, useState } from 'react';
-import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
+import { Editor } from 'src/components/editor';
 import { LoadingScreen } from 'src/components/loading-screen';
 
 const StyledPaper = styled(Paper)(({ theme }) => ({
@@ -36,21 +35,6 @@ export default function LegalView({ type }) {
   const isLoading = false;
   // const [updateSetting] = useUpdateSettingMutation();
   // const { data, isLoading, refetch } = useGetAdminLegalQuery({ type: type });
-
-  // Quill modules configuration
-  const quillModules = {
-    toolbar: [
-      [{ header: '1' }, { header: '2' }, { font: [] }],
-      [{ size: [] }],
-      ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-      [{ list: 'ordered' }, { list: 'bullet' }, { indent: '-1' }, { indent: '+1' }],
-      [{ align: [] }],
-      ['link', 'image', 'video'],
-      ['clean'],
-    ],
-  };
-
-  const quillFormats = ['header', 'font', 'size', 'bold', 'italic', 'underline', 'strike', 'blockquote', 'list', 'bullet', 'indent', 'align', 'link', 'image', 'video'];
 
   /**
    * Handle English content change
@@ -147,7 +131,7 @@ export default function LegalView({ type }) {
                 },
               }}
             >
-              <ReactQuill value={textEn} onChange={handleChangeEn} modules={quillModules} formats={quillFormats} placeholder="Enter content here..." theme="snow" />
+              <Editor value={textEn} onChange={handleChangeEn} placeholder="Enter content here..." fullItem />
             </StyledPaper>
 
             {errorEn && (

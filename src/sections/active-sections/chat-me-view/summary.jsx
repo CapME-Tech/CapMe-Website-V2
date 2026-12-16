@@ -1,3 +1,4 @@
+import { sanitizeHtml } from 'src/utils/sanitize-html';
 import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -155,7 +156,7 @@ export default function SummaryTab() {
           '& .gpt-response strong': { fontWeight: 600, color: '#0a0a0a' },
           '& .gpt-response style': { display: 'none' },
         }}
-        dangerouslySetInnerHTML={{ __html: overviewHtml }}
+        dangerouslySetInnerHTML={{ __html: sanitizeHtml(overviewHtml) }}
       />
     </Box>
   );

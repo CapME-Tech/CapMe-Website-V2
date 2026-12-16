@@ -23,7 +23,7 @@ import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGoogleLogin } from '@react-oauth/google';
+import { GoogleAuthAction } from 'src/components/google-auth-action';
 
 import { Iconify } from 'src/components/iconify';
 import { Form, Field } from 'src/components/hook-form';
@@ -77,10 +77,6 @@ export function JwtSignUpView() {
     }
   };
 
-  const googleLogin = useGoogleLogin({
-    onSuccess: handleGoogleSuccess,
-    onError: () => toast.error('Google sign-up failed'),
-  });
 
   const methods = useForm({
     resolver: zodResolver(SignUpSchema),
@@ -342,10 +338,10 @@ export function JwtSignUpView() {
         </Box>
 
         {/* Google */}
-        <Button
+        <GoogleAuthAction onSuccess={handleGoogleSuccess} onError={() => toast.error('Google sign-up failed')}>
+<Button
           fullWidth
           variant="outlined"
-          onClick={() => googleLogin()}
           disabled={googleLoading}
           startIcon={googleLoading ? <CircularProgress size={16} /> : <Iconify icon="logos:google-icon" width={18} />}
           sx={{
@@ -360,6 +356,7 @@ export function JwtSignUpView() {
         >
           {t('auth.sign_up.google')}
         </Button>
+        </GoogleAuthAction>
 
         {/* Footer */}
         <Typography align="center" fontSize={13} color="text.secondary" sx={{ mt: 2 }}>
