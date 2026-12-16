@@ -3,6 +3,7 @@ import './code-highlight-block.css';
 import { useMemo } from 'react';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
 import rehypeHighlight from 'rehype-highlight';
 
 import Link from '@mui/material/Link';
@@ -30,6 +31,7 @@ export function Markdown({ children, sx, ...other }) {
       children={content}
       components={components}
       rehypePlugins={rehypePlugins}
+      remarkPlugins={remarkPlugins}
       /* base64-encoded images
        * https://github.com/remarkjs/react-markdown/issues/774
        * urlTransform={(value: string) => value}
@@ -41,7 +43,8 @@ export function Markdown({ children, sx, ...other }) {
   );
 }
 
-const rehypePlugins = [rehypeRaw, rehypeHighlight, [remarkGfm, { singleTilde: false }]];
+const rehypePlugins = [rehypeRaw, rehypeSanitize, rehypeHighlight];
+const remarkPlugins = [[remarkGfm, { singleTilde: false }]];
 
 const components = {
   img: ({ node, ...other }) => (

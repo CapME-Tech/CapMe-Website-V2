@@ -1,10 +1,7 @@
 import path from 'path';
-import checker from 'vite-plugin-checker';
 import { loadEnv, defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
-import { createRequire } from 'module';
 
-const require = createRequire(import.meta.url);
 
 // ----------------------------------------------------------------------
 
@@ -16,16 +13,7 @@ export default defineConfig({
   // base: env.VITE_BASE_PATH,
   plugins: [
     react(),
-    checker({
-      // Commented out the eslint config to disable it
-      // eslint: {
-      //   lintCommand: 'eslint "./src/**/*.{js,jsx,ts,tsx}"',
-      // },
-      overlay: {
-        position: 'tl',
-        initialIsOpen: false,
-      },
-    }),
+
   ],
   resolve: {
     alias: [
@@ -39,6 +27,6 @@ export default defineConfig({
       },
     ],
   },
-  server: { port: PORT, host: true },
-  preview: { port: PORT, host: true },
+  server: { port: PORT, host: '127.0.0.1' },
+  preview: { port: PORT, host: '127.0.0.1' },
 });
